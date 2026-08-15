@@ -2,7 +2,21 @@
 
 Guidance for AI assistants working in this repository.
 
-## What this project is
+## Two unrelated projects live here
+
+This repository holds two codebases with nothing in common. Check which one a
+task belongs to before making changes:
+
+1. **Devine-Moi Pro** — the original project: a single-file French party game
+   (`index.html`). Documented below.
+2. **Agent unifié (Sprint 1)** — a Python CLI agent (`main.py`, `agent/`,
+   `tools/`, `safety/`, `config.py`) that picks between file tools and shell
+   commands inside a confined working directory. It shares no code, no
+   dependencies, and no build with the game. **See `README.md` for its
+   architecture, security model, and tests** — that file is the authority for
+   agent work; the sections below do not apply to it.
+
+## What the game project is
 
 **Devine-Moi Pro** — a French-language party word-guessing game ("guess the word I'm
 describing"), designed mobile-first as a single-page web app. Players take turns
@@ -14,11 +28,13 @@ Current version: **v3.0** (the version badge is hardcoded in the setup screen he
 
 ```
 .
-├── index.html   # The entire application: markup + CSS + JS
+├── index.html   # The entire game: markup + CSS + JS
 └── CLAUDE.md    # This file
 ```
 
-That is not an abbreviation — `index.html` (~1000 lines) is the **only** source file.
+That is not an abbreviation — `index.html` (~1000 lines) is the game's **only**
+source file. (The Python files at the repository root belong to the separate
+agent project — see `README.md`.)
 
 **There is no build step, no package manager, no bundler, no test suite, no linter,
 and no dependencies.** Do not add `package.json`, a framework, or a build pipeline
